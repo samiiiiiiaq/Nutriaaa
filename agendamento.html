@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VivaBem - Agendar Consulta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrQJz6n/lT/1x+xKjB8E8p/3SgJg3Xy3+G5c5j9Lz8u6JzG1F5e5p+r+c+z+e5p+l+S+X5g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --secondary-green: #81C784;
+            --accent-orange: #FFB74D;
+            --light-bg: #F9FBE7;
+            --dark-text: #2E7D32;
+            --light-text: #fff;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            background: var(--light-bg);
+            color: var(--dark-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-container {
+            width: 100%;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-green);
+        }
+
+        .header-container a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .header-container a:hover {
+            background: #45a049;
+        }
+
+        .hero-section {
+            width: 100%;
+            position: relative;
+            height: 30vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light-text);
+            padding: 20px;
+            box-sizing: border-box;
+            background: url('https://images.unsplash.com/photo-1542848493-9c86a3782759?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+            animation: fadeIn 1.5s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(76, 175, 80, 0.6);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: var(--font-title);
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin: 0;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+       
+        .form-card h2 {
+            font-family: var(--font-title);
+            font-size: 2em;
+            color: var(--primary-green);
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-green);
+            color: var(--light-text);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <a href="site.html">Página Inicial</a>
+        <a href="agendamento.html">Agendar Consulta</a>
+    </div>
+
+    <section class="hero-section">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Agende Sua Consulta</h1>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="form-card">
+            <h2>Transforme Sua Vida Agora! ✨</h2>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Nome Completo</label>
+                    <input type="text" id="name" name="name" required placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="seu.email@exemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="date">Data Preferencial</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="type">Tipo de Consulta</label>
+                    <select id="type" name="type">
+                        <option value="primeira">Primeira Consulta de Nutrição</option>
+                        <option value="acompanhamento">Acompanhamento Nutricional</option>
+                        <option value="plano_alimentar">Criação de Plano Alimentar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensagem Adicional (Opcional)</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Fale um pouco sobre seus objetivos..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Agendar Consulta</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

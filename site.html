@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VivaBem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root{--primary:#4CAF50;--secondary:#81C784;--accent:#FFB74D;--light-bg:#F9FBE7;--dark-text:#2E7D32;--light-text:#fff;--card-bg:rgba(255,255,255,.9);--chat-bg:#E8F5E9;--chat-border:#C8E6C9;--font-title:'Montserrat',sans-serif;--font-body:'Poppins',sans-serif;}
+        body{margin:0;font-family:var(--font-body);background:var(--light-bg);color:var(--dark-text);min-height:100vh;display:flex;flex-direction:column;}
+        .header-container{position:absolute;top:0;left:0;padding:15px;z-index:10;display:flex;gap:10px;}
+        .dropdown-menu{position:relative;}
+        .dropdown-button{background:var(--primary);color:var(--light-text);border:none;padding:10px 15px;border-radius:8px;font-family:var(--font-body);font-weight:500;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.1);transition:background .3s ease;}
+        .dropdown-button:hover{background:#45a049;}
+        .dropdown-list{position:absolute;top:100%;left:0;background:var(--card-bg);border-radius:8px;padding:10px 0;list-style:none;margin:10px 0 0 0;box-shadow:0 8px 25px rgba(0,0,0,.15);min-width:250px;visibility:hidden;opacity:0;transform:translateY(-10px);transition:visibility .3s,opacity .3s,transform .3s;}
+        .dropdown-list.visible{visibility:visible;opacity:1;transform:translateY(0);}
+        .dropdown-list li a{display:block;padding:10px 20px;color:var(--dark-text);text-decoration:none;transition:background-color .2s ease;font-weight:400;}
+        .dropdown-list li a:hover{background-color:var(--secondary);color:var(--light-text);}
+        .hero-section{position:relative;height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--light-text);padding:20px;box-sizing:border-box;background:url('https://images.unsplash.com/photo-1490645935380-fd52554e7d6a?q=80&w=2000&auto=format&fit=crop') no-repeat center/cover;animation:fadeIn 1.5s ease-out;text-shadow:2px 2px 4px rgba(0,0,0,.3);z-index:0;}
+        .overlay{position:absolute;top:0;left:0;width:100%;height:100%;background-color:rgba(76,170,80,.6);z-index:1;}
+        .hero-content{position:relative;z-index:2;}
+        .hero-title{font-family:var(--font-title);font-size:clamp(2.5rem,6vw,4rem);margin:0;}
+        .hero-subtitle{font-size:clamp(1rem,2.5vw,1.5rem);font-weight:300;margin-top:10px;}
+        .main-content{display:flex;flex-direction:column;gap:40px;padding:40px 20px;max-width:1200px;margin:0 auto;}
+        .info-card{background:var(--card-bg);border-radius:15px;padding:30px;box-shadow:0 8px 25px rgba(0,0,0,.1);text-align:center;transition:transform .3s ease,box-shadow .3s ease;}
+        .info-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.15);}
+        .info-card h2{font-family:var(--font-title);font-size:2.2em;color:var(--primary);margin:0;}
+        .info-card p{line-height:1.6;color:var(--dark-text);}
+        .weather-info{display:flex;flex-direction:column;align-items:center;text-align:center;gap:15px;margin-bottom:20px;}
+        .weather-status{font-size:1.5em;font-weight:500;}
+        .weather-status span{font-family:var(--font-title);}
+        .weather-details{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
+        .weather-detail{background:var(--secondary);color:var(--light-text);padding:8px 12px;border-radius:10px;font-size:.9em;font-weight:500;}
+        .recipe-tip{font-style:italic;color:var(--dark-text);background:var(--accent);padding:15px;border-radius:10px;margin-top:20px;text-align:left;}
+        .chat-container{position:fixed;bottom:20px;right:20px;z-index:1000;}
+        .chat-button{width:60px;height:60px;background-color:var(--primary);color:var(--light-text);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.2);transition:transform .3s ease;}
+        .chat-button:hover{transform:scale(1.1);}
+        .chat-button i{font-size:2em;}
+        .chat-box{position:absolute;bottom:0;right:0;width:0;height:0;opacity:0;visibility:hidden;transform-origin:bottom right;transition:all .5s cubic-bezier(.68,-.55,.27,1.55);background:var(--chat-bg);border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden;max-width:350px;}
+        .chat-box.open{width:350px;height:500px;opacity:1;visibility:visible;}
+        .chat-header{background:var(--primary);color:var(--light-text);padding:15px;font-family:var(--font-title);font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+        .chat-header .close-btn{background:none;border:none;color:var(--light-text);font-size:1.2em;cursor:pointer;}
+        .chat-messages{flex-grow:1;padding:15px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+        .msg{padding:10px 15px;border-radius:20px;max-width:80%;line-height:1.4;}
+        .msg.bot{background:var(--chat-border);align-self:flex-start;color:var(--dark-text);}
+        .msg.user{background:var(--primary);color:var(--light-text);align-self:flex-end;}
+        .chat-input-container{padding:10px;border-top:1px solid var(--chat-border);background:#fff;}
+        .chat-input{display:flex;gap:5px;}
+        .chat-input input{flex:1;padding:10px;border:1px solid #ddd;border-radius:20px;outline:none;}
+        .chat-input button{background:var(--primary);color:var(--light-text);border:none;border-radius:20px;padding:10px 15px;cursor:pointer;font-weight:600;}
+        .quick-buttons{display:flex;flex-wrap:wrap;gap:5px;padding-top:10px;justify-content:center;}
+        .quick-buttons button{background:transparent;border:1px solid var(--primary);color:var(--primary);padding:6px 10px;border-radius:20px;cursor:pointer;font-size:.8em;}
+        @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+        @media(max-width:768px){.main-content{padding:20px 10px;}.info-card h2,.chat-section h2{font-size:1.8em;}.chat-container{right:10px;bottom:10px;}.chat-box.open{width:90vw;height:80vh;max-width:none;}}
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <div class="dropdown-menu">
+            <a href="receitas.html" class="dropdown-button" id="recipesMenuButton">Receitas saudáveis</a>
+            <ul class="dropdown-list" id="recipesList">
+                <li><a href="#receita1">Salada de Quinoa</a></li>
+                <li><a href="#receita2">Frango Grelhado</a></li>
+                <li><a href="#receita3">Sopa de Lentilha</a></li>
+                <li><a href="#receita4">Omelete de Espinafre</a></li>
+                <li><a href="#receita5">Smoothie Verde</a></li>
+            </ul>
+        </div>
+        <a href="exercicios.html" class="dropdown-button">Planilha de exercícios</a>
+        <a href="agendamento.html" class="dropdown-button">Agendar Consulta</a>
+    </div>
+    <main class="main-content">
+        <section class="info-card"><h2>Nossa Filosofia</h2><p>Acreditamos que uma alimentação saudável deve ser saborosa, acessível e prazerosa. Oferecemos receitas nutritivas e dicas de bem-estar para transformar sua relação com a comida e seu corpo.</p></section>
+        <section class="info-card" id="weather-tip"><h2>O Clima e Sua Nutrição</h2><p id="weather-status">Carregando informações do tempo...</p><div id="weather-details" class="weather-details"></div><div id="recipe-tip" class="recipe-tip"></div></section>
+        <section class="info-card"><h2>Receitas para Você</h2><p>Explore nossa coleção de receitas fáceis e deliciosas, feitas com ingredientes frescos e nutritivos.</p></section>
+    </main>
+    <div class="chat-container">
+        <div class="chat-button" id="chatButton"><i class="fas fa-comment-dots"></i></div>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header" id="chatHeader"><span>VivaBem Consultor</span><button class="close-btn" id="closeChatBtn">&times;</button></div>
+            <div class="chat-messages" id="chatMessages"><div class="msg bot"><span>Olá! Eu sou seu assistente de nutrição. Posso te dar dicas de receitas e responder perguntas.</span></div></div>
+            <div class="chat-input-container">
+                <div class="chat-input"><input id="chatInput" type="text" placeholder="Pergunte sobre receitas ou nutrição..." aria-label="Mensagem do chat"><button id="sendBtn">Enviar</button></div>
+                <div class="quick-buttons">
+                    <button data-q="receita para o calor">Receita para o calor</button>
+                    <button data-q="melhores sucos detox">Sucos detox</button>
+                    <button data-q="benefícios da chia">Benefícios da chia</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const apiKey='b1b15e88fa797225412429c1c50c122a1';
+        const weatherStatus=document.getElementById('weather-status');
+        const weatherDetails=document.getElementById('weather-details');
+        const recipeTip=document.getElementById('recipe-tip');
+        const chatButton=document.getElementById('chatButton');
+        const chatBox=document.getElementById('chatBox');
+        const closeChatBtn=document.getElementById('closeChatBtn');
+        const chatMessages=document.getElementById('chatMessages');
+        const chatInput=document.getElementById('chatInput');
+        const sendBtn=document.getElementById('sendBtn');
+        const quickButtons=document.querySelectorAll('.quick-buttons button');
+        let climaAtual=null;
+        const recipesMenuButton=document.getElementById('recipesMenuButton');
+        const recipesList=document.getElementById('recipesList');
+
+        function getIcon(d){
+            if(d.includes("chuva")||d.includes("rain"))return"🌧️";
+            if(d.includes("nublado")||d.includes("cloud"))return"☁️";
+            if(d.includes("sol")||d.includes("céu limpo")||d.includes("clear")){
+                const now=new Date().getTime()/1000;
+                const{sunrise,sunset}=climaAtual?.sys||{};
+                return sunrise&&sunset&&now>sunrise&&now<sunset?"☀️":"🌙";
+            }
+            if(d.includes("vento")||d.includes("wind"))return"🌬️";
+            if(d.includes("neblina")||d.includes("mist"))return"🌫️";
+            return"❓";
+        }
+        function generateRecipeTip(d){
+            const t=Math.round(d.main.temp);
+            const u=d.main.humidity;
+            const c=d.name;
+            let title="Dica de Nutrição do Dia:";
+            let text="Um copo de água é sempre a melhor escolha! Mantenha-se hidratado(a) o dia todo. 💧";
+            if(t>=25){
+                title="Dica para o Calor!☀️";
+                text=`Com a temperatura de **${t}°C** em ${c}, opte por refeições leves e refrescantes. Saladas com frutas, wraps de vegetais ou um smoothie gelado são ótimas pedidas. Experimente um **Smoothie de Manga e Gengibre!**`;
+            }else if(t<15){
+                title="Dica para o Frio!❄️";
+                text=`Em ${c}, com o tempo mais frio (**${t}°C**), seu corpo pede por alimentos que aquecem. Sopas de legumes, caldos nutritivos ou um chá de ervas são excelentes opções. Que tal uma **Sopa de Abóbora com Gengibre**?`;
+            }else{
+                title="Dica para um dia agradável!😊";
+                text=`Com uma temperatura amena, você tem a liberdade de escolher! Que tal uma refeição equilibrada com vegetais assados ou uma torta de legumes?`;
+            }
+            if(u<40){
+                text+=` A baixa umidade de **${u}%** pode desidratar. Lembre-se de comer alimentos com alto teor de água, como pepino e melancia.`;
+            }
+            return`<strong>${title}</strong><br>${text}`;
+        }
+        function adicionarMensagem(r,t){
+            const d=document.createElement('div');
+            d.className='msg '+(r==='Você'?'user':'bot');
+            const f=t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+            d.innerHTML=`<span>${f}</span>`;
+            chatMessages.appendChild(d);
+            chatMessages.scrollTop=chatMessages.scrollHeight;
+        }
+        function responderChat(m){
+            let r="Desculpe, não entendi. Posso te dar dicas de receitas ou falar sobre benefícios de alimentos.";
+            const l=m.toLowerCase();
+            if(l.includes("receita para o calor")){
+                r="Para o calor, sugiro uma deliciosa Salada Mediterrânea de Quinoa com Pepino, Tomate, Queijo Feta e um toque de limão. É leve e cheia de frescor!";
+            }else if(l.includes("suco")&&l.includes("detox")){
+                r="Os sucos detox são ótimos para o organismo! Tente misturar couve, gengibre, limão e maçã. É uma combinação poderosa para limpar o corpo.";
+            }else if(l.includes("benefícios da chia")){
+                r="A chia é uma semente incrível! É rica em ômega-3, fibras e proteínas. Ajuda na digestão, dá sensação de saciedade e é excelente para a saúde do coração. ❤️";
+            }else if(l.includes("olá")||l.includes("oi")){
+                r="Olá! Como posso te ajudar hoje? 😊";
+            }
+            adicionarMensagem('Consultor',r);
+        }
+        async function obterClima(lat,lon){
+            try{
+                const u=`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&lang=pt_br&units=metric`;
+                const r=await fetch(u);
+                const d=await r.json();
+                if(!r.ok)throw new Error('Dados do clima não disponíveis.');
+                climaAtual=d;
+                const t=Math.round(d.main.temp);
+                const desc=d.weather[0].description;
+                const icon=getIcon(desc);
+                weatherStatus.innerHTML=`Clima em ${d.name}: <span class="weather-temp">${t}°C</span> ${icon}`;
+                weatherDetails.innerHTML=`
+                    <div class="weather-detail">Sensação: ${Math.round(d.main.feels_like)}°C</div>
+                    <div class="weather-detail">Umidade: ${d.main.humidity}%</div>
+                    <div class="weather-detail">Vento: ${Math.round(d.wind.speed*3.6)} km/h</div>
+                `;
+                recipeTip.innerHTML=generateRecipeTip(d);
+            }catch{
+                weatherStatus.innerHTML=`Não foi possível obter dados do clima.`;
+                weatherDetails.innerHTML='';
+                recipeTip.innerHTML='<strong>Dica de Nutrição do Dia:</strong> Mantenha uma dieta equilibrada, independente do clima! 🍏';
+            }
+        }
+        function obterLocalizacao(){
+            if(navigator.geolocation){
+                navigator.geolocation.getCurrentPosition(pos=>obterClima(pos.coords.latitude,pos.coords.longitude),()=>obterClima(-23.1873,-46.8841));
+            }else{
+                obterClima(-23.1873,-46.8841);
+            }
+        }
+        sendBtn.addEventListener('click',()=>{
+            const uM=chatInput.value.trim();
+            if(uM){
+                adicionarMensagem('Você',uM);
+                responderChat(uM);
+                chatInput.value='';
+            }
+        });
+        chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendBtn.click();});
+        quickButtons.forEach(b=>b.addEventListener('click',()=>{
+            const q=b.getAttribute('data-q');
+            chatInput.value=q;
+            sendBtn.click();
+        }));
+        chatButton.addEventListener('click',()=>{
+            chatBox.classList.add('open');
+            chatButton.style.display='none';
+        });
+        closeChatBtn.addEventListener('click',()=>{
+            chatBox.classList.remove('open');
+            chatButton.style.display='flex';
+        });
+        recipesMenuButton.addEventListener('click',()=>{
+            recipesList.classList.toggle('visible');
+        });
+        window.addEventListener('load',obterLocalizacao);
+    </script>
+</body>
+</html>
+

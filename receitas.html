@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VivaBem - Receitas Saudáveis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrQJz6n/lT/1x+xKjB8E8p/3SgJg3Xy3+G5c5j9Lz8u6JzG1F5e5p+r+c+z+e5p+l+S+X5g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --secondary-green: #81C784;
+            --light-bg: #F9FBE7;
+            --dark-text: #2E7D32;
+            --light-text: #fff;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            background: var(--light-bg);
+            color: var(--dark-text);
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: var(--primary-green);
+            color: var(--light-text);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-family: var(--font-title);
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-weight: 300;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(76, 175, 80, 0.7), rgba(76, 175, 80, 0.7)), url('https://images.unsplash.com/photo-1594950346067-27b91950c451?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+            color: var(--light-text);
+            padding: 100px 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            margin: 0 0 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .main-content {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .recipe-list {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .recipe-list h2 {
+            font-family: var(--font-title);
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .recipe-list ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .recipe-list li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            background-color: var(--secondary-green);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+
+        .recipe-list li a:hover {
+            background-color: #76B97C;
+            transform: translateY(-2px);
+        }
+
+        .recipe-section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .recipe-section h3 {
+            font-family: var(--font-title);
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .recipe-section h4 {
+            color: var(--dark-text);
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        .recipe-section ul, .recipe-section ol {
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+        
+        .recipe-section ul li, .recipe-section ol li {
+            margin-bottom: 8px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            .recipe-list ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>VivaBem</h1>
+        <p>Sua vida mais saudável, uma receita de cada vez.</p>
+    </header>
+
+    <section class="hero">
+        <h2>Sabores Saudáveis para o seu Dia</h2>
+        <p>Explore nossa coleção de receitas nutritivas e deliciosas.</p>
+    </section>
+
+    <main class="main-content">
+        <section class="recipe-list">
+            <h2>Navegue pelas Receitas</h2>
+            <ul>
+                <li><a href="#salada-quinoa">Salada de Quinoa com Vegetais</a></li>
+                <li><a href="#frango-grelhado">Frango Grelhado com Ervas</a></li>
+                <li><a href="#sopa-lentilha">Sopa de Lentilha e Legumes</a></li>
+                <li><a href="#omelete-espinafre">Omelete de Espinafre e Queijo Branco</a></li>
+                <li><a href="#smoothie-verde">Smoothie Verde Detox</a></li>
+                <li><a href="#salmao-assado">Salmão Assado com Aspargos</a></li>
+                <li><a href="#acai">Tigela de Açaí com Frutas e Granola</a></li>
+                <li><a href="#torta-frango">Torta de Frango com Massa Integral</a></li>
+                <li><a href="#chips-couve">Chips de Couve Crocante</a></li>
+                <li><a href="#ceviche">Ceviche de Peixe Branco</a></li>
+                <li><a href="#panqueca-banana">Panqueca de Banana e Aveia</a></li>
+                <li><a href="#arroz-brocolis">Arroz Integral com Brócolis</a></li>
+                <li><a href="#wrap-grao-bico">Wrap de Grão-de-Bico</a></li>
+                <li><a href="#iogurte-frutas">Iogurte com Frutas Vermelhas</a></li>
+                <li><a href="#salada-frutas">Salada de Frutas com Hortelã</a></li>
+            </ul>
+        </section>
+
+        ---
+
+        <section id="salada-quinoa" class="recipe-section">
+            <h3>Salada de Quinoa com Vegetais</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 xícara de quinoa</li>
+                <li>2 xícaras de água</li>
+                <li>1 pepino picado</li>
+                <li>1 tomate picado</li>
+                <li>1/2 cebola roxa picada</li>
+                <li>1/2 xícara de salsinha picada</li>
+                <li>Suco de 1 limão</li>
+                <li>2 colheres de sopa de azeite de oliva</li>
+                <li>Sal e pimenta a gosto</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Lave a quinoa em água corrente e cozinhe com as duas xícaras de água até que toda a água seja absorvida. Deixe esfriar.</li>
+                <li>Em uma tigela grande, misture a quinoa fria com o pepino, o tomate, a cebola roxa e a salsinha.</li>
+                <li>Em um recipiente pequeno, misture o suco de limão, o azeite, o sal e a pimenta.</li>
+                <li>Despeje o molho sobre a salada e misture bem. Sirva gelado.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="frango-grelhado" class="recipe-section">
+            <h3>Frango Grelhado com Ervas</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>2 filés de peito de frango</li>
+                <li>1 colher de sopa de azeite de oliva</li>
+                <li>1 colher de chá de alecrim seco</li>
+                <li>1 colher de chá de orégano seco</li>
+                <li>Sal e pimenta do reino a gosto</li>
+                <li>Suco de 1/2 limão</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Tempere os filés de frango com sal, pimenta, alecrim, orégano e suco de limão. Misture bem.</li>
+                <li>Aqueça o azeite em uma frigideira ou chapa em fogo médio-alto.</li>
+                <li>Grelhe os filés por 5 a 7 minutos de cada lado, ou até que estejam cozidos e dourados.</li>
+                <li>Sirva quente.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="sopa-lentilha" class="recipe-section">
+            <h3>Sopa de Lentilha e Legumes</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 xícara de lentilha</li>
+                <li>1 litro de caldo de legumes</li>
+                <li>1 cenoura picada</li>
+                <li>1 talo de aipo picado</li>
+                <li>1/2 cebola picada</li>
+                <li>2 dentes de alho picados</li>
+                <li>1 folha de louro</li>
+                <li>Sal e pimenta a gosto</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Em uma panela grande, refogue a cebola e o alho em um fio de azeite.</li>
+                <li>Adicione a lentilha, a cenoura, o aipo e a folha de louro. Misture bem.</li>
+                <li>Despeje o caldo de legumes e leve para ferver. Abaixe o fogo e cozinhe por cerca de 30 minutos, ou até que a lentilha e os legumes estejam macios.</li>
+                <li>Retire a folha de louro, ajuste o sal e a pimenta e sirva quente.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="omelete-espinafre" class="recipe-section">
+            <h3>Omelete de Espinafre e Queijo Branco</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>2 ovos</li>
+                <li>1/2 xícara de espinafre picado</li>
+                <li>2 colheres de sopa de queijo branco picado</li>
+                <li>Sal e pimenta a gosto</li>
+                <li>1/2 colher de chá de azeite de oliva</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Em uma tigela, bata os ovos. Adicione o espinafre, o queijo branco, o sal e a pimenta.</li>
+                <li>Aqueça o azeite em uma frigideira antiaderente.</li>
+                <li>Despeje a mistura de ovos e espalhe uniformemente. Cozinhe em fogo baixo.</li>
+                <li>Quando a parte de baixo estiver dourada e a parte de cima quase cozida, dobre a omelete ao meio.</li>
+                <li>Sirva imediatamente.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="smoothie-verde" class="recipe-section">
+            <h3>Smoothie Verde Detox</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 xícara de espinafre ou couve</li>
+                <li>1/2 maçã verde picada</li>
+                <li>1/2 banana congelada</li>
+                <li>1 colher de chá de gengibre ralado</li>
+                <li>1 xícara de água de coco ou água mineral</li>
+                <li>Suco de 1/2 limão</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Lave bem as folhas de espinafre ou couve.</li>
+                <li>Em um liquidificador, coloque todos os ingredientes.</li>
+                <li>Bata tudo em velocidade alta até obter uma mistura homogênea e cremosa.</li>
+                <li>Sirva imediatamente em um copo alto.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="salmao-assado" class="recipe-section">
+            <h3>Salmão Assado com Aspargos</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>2 filés de salmão com pele</li>
+                <li>1 maço de aspargos frescos</li>
+                <li>2 colheres de sopa de azeite de oliva</li>
+                <li>1 dente de alho picado</li>
+                <li>1/2 limão fatiado</li>
+                <li>Sal e pimenta a gosto</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Preaqueça o forno a 200°C.</li>
+                <li>Em uma assadeira, coloque os filés de salmão e os aspargos. Regue tudo com azeite de oliva e tempere com sal e pimenta.</li>
+                <li>Espalhe o alho picado sobre o salmão e os aspargos e distribua as fatias de limão por cima.</li>
+                <li>Leve ao forno por cerca de 15 a 20 minutos, ou até que o salmão esteja macio e cozido.</li>
+                <li>Sirva imediatamente.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="acai" class="recipe-section">
+            <h3>Tigela de Açaí com Frutas e Granola</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>100g de polpa de açaí congelada</li>
+                <li>1/2 banana pequena</li>
+                <li>2 morangos</li>
+                <li>2 colheres de sopa de granola</li>
+                <li>Mel ou xarope de guaraná a gosto (opcional)</li>
+                <li>Frutas frescas a gosto (kiwi, mirtilos, manga)</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Em um liquidificador, coloque a polpa de açaí, a banana e os morangos. Bata até obter uma consistência cremosa. Se necessário, adicione um pouco de mel ou xarope de guaraná para adoçar.</li>
+                <li>Despeje a mistura em uma tigela.</li>
+                <li>Decore a superfície com a granola e as frutas frescas de sua preferência.</li>
+                <li>Sirva imediatamente.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="torta-frango" class="recipe-section">
+            <h3>Torta de Frango com Massa Integral</h3>
+            <h4>Ingredientes</h4>
+            <h5>Para a massa:</h5>
+            <ul>
+                <li>2 xícaras de farinha de trigo integral</li>
+                <li>1/2 xícara de azeite de oliva</li>
+                <li>1/2 xícara de água morna</li>
+                <li>1 pitada de sal</li>
+            </ul>
+            <h5>Para o recheio:</h5>
+            <ul>
+                <li>2 xícaras de frango cozido e desfiado</li>
+                <li>1 cebola picada</li>
+                <li>2 dentes de alho picados</li>
+                <li>1/2 pimentão vermelho picado</li>
+                <li>1 tomate picado sem sementes</li>
+                <li>1/2 xícara de milho verde</li>
+                <li>Azeitonas picadas a gosto</li>
+                <li>Sal, pimenta e cheiro-verde a gosto</li>
+                <li>1/2 xícara de requeijão light (opcional)</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>**Massa:** Misture a farinha e o sal. Adicione o azeite e a água morna. Sove até formar uma massa homogênea. Deixe descansar por 15 minutos.</li>
+                <li>**Recheio:** Refogue a cebola e o alho. Adicione o pimentão e o tomate. Em seguida, misture o frango desfiado, o milho e as azeitonas. Cozinhe, ajuste o sal e a pimenta e adicione o cheiro-verde e o requeijão.</li>
+                <li>**Montagem:** Divida a massa em duas partes. Forre o fundo e as laterais de uma forma. Coloque o recheio e cubra com a outra parte da massa.</li>
+                <li>Asse em forno preaquecido a 180°C por cerca de 30-40 minutos, ou até dourar.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="chips-couve" class="recipe-section">
+            <h3>Chips de Couve Crocante</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 maço de couve fresca</li>
+                <li>1 colher de sopa de azeite de oliva extra virgem</li>
+                <li>1/2 colher de chá de sal</li>
+                <li>Temperos a gosto (páprica defumada, alho em pó, etc.)</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Pré-aqueça o forno a 150°C.</li>
+                <li>Lave e seque as folhas de couve. Rasgue em pedaços pequenos, descartando os talos.</li>
+                <li>Em uma tigela, misture os pedaços de couve com o azeite, o sal e os temperos.</li>
+                <li>Espalhe a couve em uma única camada em uma assadeira.</li>
+                <li>Asse por 15 a 20 minutos, ou até que a couve esteja crocante. Fique de olho, pois ela queima rápido.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="ceviche" class="recipe-section">
+            <h3>Ceviche de Peixe Branco</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>500g de filé de peixe branco (tilápia, linguado, etc.)</li>
+                <li>1 cebola roxa fatiada finamente</li>
+                <li>1 pimenta dedo-de-moça sem sementes e picada</li>
+                <li>1/2 xícara de suco de limão fresco</li>
+                <li>1/4 xícara de coentro picado</li>
+                <li>Sal e pimenta do reino a gosto</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Corte o peixe em cubos pequenos e coloque em uma tigela.</li>
+                <li>Adicione a cebola, a pimenta e o coentro.</li>
+                <li>Despeje o suco de limão sobre o peixe e misture.</li>
+                <li>Deixe marinar na geladeira por pelo menos 30 minutos, ou até que o peixe fique opaco.</li>
+                <li>Escorra o excesso de líquido, tempere com sal e pimenta e sirva.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="panqueca-banana" class="recipe-section">
+            <h3>Panqueca de Banana e Aveia</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 banana madura</li>
+                <li>1 ovo</li>
+                <li>2 colheres de sopa de aveia em flocos</li>
+                <li>Canela em pó a gosto</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Em uma tigela, amasse a banana com um garfo.</li>
+                <li>Adicione o ovo e a aveia, misturando bem. Adicione a canela.</li>
+                <li>Aqueça uma frigideira antiaderente. Despeje a massa.</li>
+                <li>Cozinhe em fogo baixo até a superfície da panqueca formar bolhas.</li>
+                <li>Vire com cuidado e cozinhe o outro lado por mais 1-2 minutos.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="arroz-brocolis" class="recipe-section">
+            <h3>Arroz Integral com Brócolis</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 xícara de arroz integral</li>
+                <li>2 xícaras de água fervente</li>
+                <li>1/2 cebola picada</li>
+                <li>1 dente de alho picado</li>
+                <li>1 colher de chá de azeite de oliva</li>
+                <li>1 xícara de brócolis em buquês pequenos</li>
+                <li>Sal a gosto</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Em uma panela, aqueça o azeite e refogue a cebola e o alho.</li>
+                <li>Adicione o arroz integral e o sal. Refogue por um minuto.</li>
+                <li>Despeje a água fervente, misture e tampe. Cozinhe em fogo baixo por cerca de 30-40 minutos.</li>
+                <li>Em outra panela, cozinhe o brócolis no vapor até ficar al dente.</li>
+                <li>Misture o brócolis ao arroz e sirva.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="wrap-grao-bico" class="recipe-section">
+            <h3>Wrap de Grão-de-Bico</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 lata de grão-de-bico (cozido e escorrido)</li>
+                <li>1/2 cebola roxa picada</li>
+                <li>1/2 pepino picado</li>
+                <li>1/4 xícara de iogurte natural sem açúcar</li>
+                <li>1 colher de sopa de suco de limão</li>
+                <li>Sal, pimenta e cominho a gosto</li>
+                <li>Folhas de alface e tortillas integrais para servir</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Em uma tigela, amasse o grão-de-bico com um garfo.</li>
+                <li>Misture o grão-de-bico amassado com a cebola, o pepino, o iogurte, o suco de limão e os temperos.</li>
+                <li>Espalhe a mistura sobre uma folha de alface.</li>
+                <li>Coloque a folha de alface com o recheio sobre uma tortilla integral e enrole firmemente.</li>
+                <li>Corte ao meio e sirva.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="iogurte-frutas" class="recipe-section">
+            <h3>Iogurte com Frutas Vermelhas</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 pote de iogurte natural (ou iogurte grego)</li>
+                <li>1/2 xícara de frutas vermelhas (morango, mirtilo, amora)</li>
+                <li>1 colher de sopa de granola</li>
+                <li>Mel ou xarope de agave a gosto (opcional)</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Em uma tigela ou copo, coloque o iogurte.</li>
+                <li>Adicione as frutas vermelhas por cima.</li>
+                <li>Finalize com a granola e, se desejar, regue com um pouco de mel ou xarope de agave.</li>
+            </ol>
+        </section>
+
+        ---
+
+        <section id="salada-frutas" class="recipe-section">
+            <h3>Salada de Frutas com Hortelã</h3>
+            <h4>Ingredientes</h4>
+            <ul>
+                <li>1 xícara de melão picado</li>
+                <li>1 xícara de morangos picados</li>
+                <li>1/2 xícara de uvas verdes sem semente</li>
+                <li>1 maçã picada</li>
+                <li>1/2 limão (suco)</li>
+                <li>Folhas de hortelã fresca picadas</li>
+            </ul>
+            <h4>Modo de Preparo</h4>
+            <ol>
+                <li>Em uma tigela, misture todas as frutas picadas.</li>
+                <li>Adicione o suco de limão e as folhas de hortelã picadas.</li>
+                <li>Misture delicadamente. Deixe na geladeira por 15 minutos antes de servir para realçar os sabores.</li>
+            </ol>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clima & Consultor Moderno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --primary-blue: #4A90E2;
+            --secondary-blue: #6B88E8;
+            --card-bg: #ffffff;
+            --text-dark: #333333;
+            --text-light: #f4f4f4;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+            justify-content: center;
+        }
+
+        .weather-card, .chat-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: transform var(--transition-speed) ease-in-out, box-shadow var(--transition-speed) ease-in-out;
+        }
+
+        .weather-card:hover, .chat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .weather-card {
+            flex: 2;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .chat-card {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        /* Weather Styles */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 16px;
+            transition: border-color var(--transition-speed);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            border: none;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+        }
+
+        .search-box button:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .weather-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+        }
+
+        .weather-info p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .weather-icon {
+            font-size: 80px;
+            line-height: 1;
+        }
+
+        .temperature {
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .description {
+            font-size: 1.5rem;
+            text-transform: capitalize;
+            font-weight: 300;
+            margin: 5px 0;
+        }
+
+        .location {
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+        
+        .details {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-item strong {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Chat Styles */
+        .chat-messages {
+            height: 250px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 10px;
+        }
+        
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background-color: #ddd;
+            border-radius: 10px;
+        }
+
+        .msg {
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+
+        .msg.bot {
+            background-color: var(--bg-color);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .msg.user {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+        }
+
+        .chat-input button {
+            padding: 10px 20px;
+            border: none;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="weather-card">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Digite uma cidade..." />
+                <button onclick="getWeatherByCity()">Buscar</button>
+            </div>
+            <div class="weather-info" id="weatherInfo">
+                <p>Carregando o clima da sua localização...</p>
+            </div>
+        </div>
+
+        <div class="chat-card">
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">Olá! Que tal perguntar sobre a temperatura, umidade, ou vento?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Sua pergunta..." />
+                <button id="sendBtn">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = 'b1b15e88fa797225412429c1c50c122a1';
+        const weatherInfo = document.getElementById('weatherInfo');
+        const cityInput = document.getElementById('cityInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        let currentWeatherData = null;
+
+        function getIcon(main) {
+            const icons = {
+                'rain': '🌧️',
+                'drizzle': '🌦️',
+                'thunderstorm': '⛈️',
+                'clouds': '☁️',
+                'clear': '☀️',
+                'snow': '❄️',
+                'mist': '🌫️',
+                'smoke': '🌫️',
+                'haze': '🌫️',
+                'fog': '🌫️',
+                'wind': '🌬️'
+            };
+            return icons[main.toLowerCase()] || '🌍';
+        }
+
+        function displayWeather(data) {
+            if (!data || (data.cod && Number(data.cod) !== 200)) {
+                weatherInfo.innerHTML = `<p>Não foi possível obter dados do clima para essa cidade.</p>`;
+                currentWeatherData = null;
+                return;
+            }
+            currentWeatherData = data;
+            const { name, main, weather, wind, sys } = data;
+            const temp = Math.round(main.temp);
+            const feelsLike = Math.round(main.feels_like);
+            const description = weather[0].description;
+            const mainWeather = weather[0].main;
+            const icon = getIcon(mainWeather);
+
+            weatherInfo.innerHTML = `
+                <div class="weather-icon">${icon}</div>
+                <div class="temperature">${temp}°C</div>
+                <div class="description">${description}</div>
+                <div class="location">${name}</div>
+                <div class="details">
+                    <div class="detail-item">Umidade<strong>${main.humidity}%</strong></div>
+                    <div class="detail-item">Vento<strong>${(wind.speed).toFixed(1)} m/s</strong></div>
+                    <div class="detail-item">Sensação Térmica<strong>${feelsLike}°C</strong></div>
+                </div>
+            `;
+        }
+        
+        async function fetchWeatherByCity(city) {
+            weatherInfo.innerHTML = `<p>Buscando clima para ${city}...</p>`;
+            try {
+                const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&lang=pt_br&units=metric`;
+                const res = await fetch(url);
+                const data = await res.json();
+                displayWeather(data);
+            } catch (error) {
+                weatherInfo.innerHTML = `<p>Erro ao buscar dados para ${city}.</p>`;
+            }
+        }
+        
+        async function fetchWeatherByCoords(lat, lon) {
+            weatherInfo.innerHTML = `<p>Carregando o clima da sua localização...</p>`;
+            try {
+                const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&lang=pt_br&units=metric`;
+                const res = await fetch(url);
+                const data = await res.json();
+                displayWeather(data);
+            } catch (error) {
+                weatherInfo.innerHTML = `<p>Erro ao obter dados do clima.</p>`;
+            }
+        }
+
+        function getUserLocation() {
+            if (!navigator.geolocation) {
+                weatherInfo.innerHTML = `<p>Geolocalização não suportada. Tente em outro navegador.</p>`;
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(
+                pos => {
+                    const { latitude, longitude } = pos.coords;
+                    fetchWeatherByCoords(latitude, longitude);
+                },
+                () => {
+                    weatherInfo.innerHTML = `<p>Não foi possível obter sua localização. Por favor, permita o acesso para o clima ou use a busca acima.</p>`;
+                }
+            );
+        }
+
+        function addMessage(sender, text) {
+            const div = document.createElement('div');
+            div.className = `msg ${sender === 'user' ? 'user' : 'bot'}`;
+            div.textContent = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function respondToMessage(msg) {
+            if (!currentWeatherData) {
+                addMessage('bot', 'Ainda não tenho os dados do clima. Por favor, aguarde ou faça uma busca por uma cidade!');
+                return;
+            }
+
+            const text = msg.toLowerCase();
+            const { name, main, weather, wind } = currentWeatherData;
+            const temp = Math.round(main.temp);
+            const feelsLike = Math.round(main.feels_like);
+            const umidade = main.humidity;
+            const windSpeed = (wind.speed).toFixed(1);
+            const description = weather[0].description;
+            let response;
+            
+            if (text.includes("temperatura") || text.includes("quente") || text.includes("frio")) {
+                response = `A temperatura agora é ${temp}°C, com sensação térmica de ${feelsLike}°C.`;
+            } else if (text.includes("chuva") || text.includes("chover")) {
+                const isRaining = weather.some(w => w.main.toLowerCase() === 'rain' || w.main.toLowerCase() === 'drizzle');
+                response = isRaining ? `Sim, está chovendo em ${name}. 🌧️` : `Não há previsão de chuva em ${name} no momento. O clima está com ${description}.`;
+            } else if (text.includes("umidade")) {
+                response = `A umidade relativa do ar em ${name} é de ${umidade}%. 💧`;
+            } else if (text.includes("vento")) {
+                response = `A velocidade do vento em ${name} é de ${windSpeed} m/s. 💨`;
+            } else if (text.includes("sol") || text.includes("ensolarado")) {
+                const isSunny = weather.some(w => w.main.toLowerCase() === 'clear');
+                response = isSunny ? `O sol está brilhando em ${name}! ☀️` : `Não está ensolarado em ${name} no momento. O clima está com ${description}.`;
+            } else {
+                response = `No momento, o clima em ${name} está com ${description}, com temperatura de ${temp}°C.`;
+            }
+            
+            setTimeout(() => addMessage('bot', response), 500);
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage('user', text);
+            respondToMessage(text);
+            chatInput.value = '';
+        }
+
+        function getWeatherByCity() {
+            const city = cityInput.value.trim();
+            if (city) {
+                fetchWeatherByCity(city);
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        cityInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') getWeatherByCity();
+        });
+
+        window.addEventListener('load', getUserLocation);
+    </script>
+</body>
+</html>

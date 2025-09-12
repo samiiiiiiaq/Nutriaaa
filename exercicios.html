@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VivaBem - Dicas de Exercícios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --secondary-green: #81C784;
+            --light-bg: #F9FBE7;
+            --dark-text: #2E7D32;
+            --light-text: #fff;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            background: var(--light-bg);
+            color: var(--dark-text);
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: var(--primary-green);
+            color: var(--light-text);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-family: var(--font-title);
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-weight: 300;
+        }
+
+        .header-container {
+            background-color: var(--primary-green);
+            color: var(--light-text);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-button {
+            background-color: var(--secondary-green);
+            color: var(--light-text);
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dropdown-button:hover {
+            background-color: #76B97C;
+        }
+
+        .dropdown-list {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            padding: 10px 0;
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            margin-top: 5px;
+            list-style: none;
+        }
+
+        .dropdown-list a {
+            color: var(--dark-text);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-list a:hover {
+            background-color: #e0e0e0;
+        }
+
+        .show {
+            display: block;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(76, 175, 80, 0.7), rgba(76, 175, 80, 0.7)), url('https://images.unsplash.com/photo-1549725807-657738f7e347?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+            color: var(--light-text);
+            padding: 100px 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            margin: 0 0 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .main-content {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .exercise-list {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .exercise-list h2 {
+            font-family: var(--font-title);
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .exercise-list ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .exercise-list li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            background-color: var(--secondary-green);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+
+        .exercise-list li a:hover {
+            background-color: #76B97C;
+            transform: translateY(-2px);
+        }
+
+        .exercise-section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .exercise-section h3 {
+            font-family: var(--font-title);
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .exercise-section p {
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            .exercise-list ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <a href="site.html" class="dropdown-button">Página Inicial</a>
+        
+        <div class="dropdown-menu"> 
+            <button class="dropdown-button" id="recipesMenuButton"> 
+                Receitas Saudáveis <i class="fas fa-caret-down"></i> 
+            </button> 
+            <ul class="dropdown-list" id="recipesList"> 
+                <li><a href="receitas.html">Receitas</a></li>
+            
+                </ul> 
+        </div> 
+        
+        <div class="dropdown-menu"> 
+            <button class="dropdown-button" id="exercisesMenuButton"> 
+                Dicas de Exercícios <i class="fas fa-caret-down"></i> 
+            </button> 
+            <ul class="dropdown-list" id="exercisesList"> 
+                <li><a href="#cardio">Cardio</a></li>
+                <li><a href="#forca">Treino de Força</a></li>
+                <li><a href="#flexibilidade">Alongamento e Flexibilidade</a></li>
+                </ul> 
+        </div> 
+        
+        <a href="agendamento.html" class="dropdown-button">Agendar Consulta</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const recipesButton = document.getElementById('recipesMenuButton');
+            const recipesList = document.getElementById('recipesList');
+            const exercisesButton = document.getElementById('exercisesMenuButton');
+            const exercisesList = document.getElementById('exercisesList');
+
+            function toggleDropdown(button, list) {
+                list.classList.toggle('show');
+            }
+
+            recipesButton.addEventListener('click', function(event) {
+                event.stopPropagation();
+                if (exercisesList.classList.contains('show')) {
+                    exercisesList.classList.remove('show');
+                }
+                toggleDropdown(recipesButton, recipesList);
+            });
+
+            exercisesButton.addEventListener('click', function(event) {
+                event.stopPropagation();
+                if (recipesList.classList.contains('show')) {
+                    recipesList.classList.remove('show');
+                }
+                toggleDropdown(exercisesButton, exercisesList);
+            });
+
+            window.addEventListener('click', function(event) {
+                if (!event.target.closest('.dropdown-menu')) {
+                    if (recipesList.classList.contains('show')) {
+                        recipesList.classList.remove('show');
+                    }
+                    if (exercisesList.classList.contains('show')) {
+                        exercisesList.classList.remove('show');
+                    }
+                }
+            });
+        });
+    </script>
+    
+    <header class="header">
+        <h1>VivaBem</h1>
+        <p>Sua vida mais saudável, um movimento de cada vez.</p>
+    </header>
+
+    <section class="hero">
+        <h2>Dicas de Exercícios para uma Vida Ativa</h2>
+        <p>Encontre a rotina perfeita para o seu bem-estar.</p>
+    </section>
+
+    <main class="main-content">
+        <section class="exercise-list">
+            <h2>Navegue pelas Rotinas</h2>
+            <ul>
+                <li><a href="#cardio">Cardio</a></li>
+                <li><a href="#forca">Treino de Força</a></li>
+                <li><a href="#flexibilidade">Alongamento e Flexibilidade</a></li>
+            </ul>
+        </section>
+
+        ---
+
+        <section id="cardio" class="exercise-section">
+            <h3>Cardio: Para um Coração Forte</h3>
+            <p>O exercício cardiovascular é fundamental para melhorar a saúde do coração, queimar calorias e aumentar a resistência. Comece com 20-30 minutos e aumente gradualmente a intensidade.</p>
+            <h4>Exemplos de Atividades:</h4>
+            <ul>
+                <li>**Caminhada Rápida:** Ideal para iniciantes, fácil de adaptar e pode ser feita em qualquer lugar.</li>
+                <li>**Corrida:** Aumenta a capacidade pulmonar e a resistência. Varie a velocidade para desafiar o corpo.</li>
+                <li>**Ciclismo:** Ótimo para as articulações, fortalece as pernas e melhora a circulação.</li>
+                <li>**Pular Corda:** Um exercício de alto impacto que queima muitas calorias em pouco tempo.</li>
+            </ul>
+        </section>
+
+        ---
+
+        <section id="forca" class="exercise-section">
+            <h3>Treino de Força: Construindo Músculos</h3>
+            <p>O treino de força ajuda a construir massa muscular, acelerar o metabolismo e fortalecer os ossos. É recomendado fazer pelo menos duas sessões por semana.</p>
+            <h4>Exemplos de Exercícios:</h4>
+            <ul>
+                <li>**Agachamento:** Trabalha pernas e glúteos. Mantenha as costas retas e o peso nos calcanhares.</li>
+                <li>**Flexões (Push-ups):** Fortalece o peito, ombros e tríceps. Adapte o nível de dificuldade apoiando os joelhos.</li>
+                <li>**Prancha (Plank):** Fortalece o core (abdômen e lombar). Mantenha o corpo reto como uma tábua.</li>
+                <li>**Levantamento de Peso:** Use halteres ou pesos corporais para exercícios como bíceps e ombros.</li>
+            </ul>
+        </section>
+
+        ---
+
+        <section id="flexibilidade" class="exercise-section">
+            <h3>Alongamento e Flexibilidade: Prevenção de Lesões</h3>
+            <p>O alongamento é essencial para melhorar a amplitude de movimento das articulações e prevenir lesões. Faça alongamentos suaves antes do exercício para aquecer e alongamentos mais longos no final.</p>
+            <h4>Exemplos de Alongamentos:</h4>
+            <ul>
+                <li>**Alongamento de Quadríceps:** Fique em pé, segure o tornozelo e puxe o pé em direção aos glúteos.</li>
+                <li>**Alongamento de Isquiotibiais:** Sente-se no chão, estenda as pernas e tente tocar os pés com as mãos.</li>
+                <li>**Alongamento de Pescoço:** Incline a cabeça suavemente para cada lado.</li>
+                <li>**Alongamento de Braços:** Cruza um braço sobre o peito e segure com o outro.</li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+</html>
